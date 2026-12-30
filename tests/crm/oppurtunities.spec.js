@@ -1,0 +1,16 @@
+import {test} from '@playwright/test'
+test('opportunities',async ({page}) => {
+    await page.goto('http://localhost:8888/')
+    await page.locator('//input[@name="user_name"]').fill('admin')
+    await page.locator('//input[@name="user_password"]').fill('admin')
+    await page.getByRole('button',{name:'Login'}).click()
+    await page.getByRole('link',{name:'Opportunities'}).click()
+    await page.getByRole('img',{name:'Create Opportunity...'}).click()
+    await page.locator('//input[@name="potentialname"]').fill('asdfghjkl')
+    await page.locator('//select[@name="opportunity_type"]').selectOption({value:'New Business'})
+    await page.locator('//select[@name="leadsource"]').selectOption({value:'Self Generated'})
+    await page.locator('//input[@name="assigntype"]').first().check()
+    await page.locator('//input[@name="closingdate"]').fill('2026-12-10')
+    await page.locator('//select[@name="sales_stage"]').selectOption({value:'Qualification'})
+   await page.locator('//input[@title="Save [Alt+S]"]').first().click()
+})
